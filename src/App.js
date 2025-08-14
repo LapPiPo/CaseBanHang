@@ -7,8 +7,6 @@ import Dashboard from "./Main/Dashboard";
 function App() {
   return (
    <>
-     <h1>dự án bán hàng</h1>
-
        <Routes>
            <Route path="login" element={<Login />} />
            <Route path="register" element={<Register/>} />

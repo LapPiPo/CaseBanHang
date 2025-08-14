@@ -20,6 +20,12 @@
       "username": "user2",
       "password": "123",
       "role": "user"
+    },
+    {
+      "id": "b5c8",
+      "name": "Lập",
+      "username": "lap",
+      "password": "123"
     }
   ],
   "products": [
@@ -65,8 +71,14 @@
       "id": "o1",
       "userId": "u2",
       "items": [
-        { "productId": "p1", "quantity": 1 },
-        { "productId": "p3", "quantity": 2 }
+        {
+          "productId": "p1",
+          "quantity": 1
+        },
+        {
+          "productId": "p3",
+          "quantity": 2
+        }
       ],
       "status": "delivered",
       "createdAt": "2024-07-05T16:00:00.000Z"
@@ -75,7 +87,10 @@
       "id": "o2",
       "userId": "u3",
       "items": [
-        { "productId": "p2", "quantity": 1 }
+        {
+          "productId": "p2",
+          "quantity": 1
+        }
       ],
       "status": "pending",
       "createdAt": "2024-07-06T09:30:00.000Z"
@@ -84,7 +99,10 @@
       "id": "o3",
       "userId": "u2",
       "items": [
-        { "productId": "p4", "quantity": 1 }
+        {
+          "productId": "p4",
+          "quantity": 1
+        }
       ],
       "status": "cancelled",
       "createdAt": "2024-07-07T11:45:00.000Z"
@@ -93,7 +111,10 @@
       "id": "o4",
       "userId": "u3",
       "items": [
-        { "productId": "p3", "quantity": 3 }
+        {
+          "productId": "p3",
+          "quantity": 3
+        }
       ],
       "status": "delivered",
       "createdAt": "2024-07-08T15:20:00.000Z"
