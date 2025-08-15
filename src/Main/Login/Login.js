@@ -42,8 +42,8 @@ export default function Login() {
         if(users.username === '' || users.password ==='' ){
             return(alert('bạn để trống kìa'));
         }
-        getUser().then((response)=> {
-            const data = response?.data;
+        getUser().then((usersFromAPI)=> {
+            const data = usersFromAPI;
             if (!Array.isArray(data)) {
                 alert('Dữ liệu người dùng không hợp lệ');
                 return;
@@ -84,7 +84,7 @@ export default function Login() {
                         <LockOutlinedIcon />
                     </Avatar>
                     <Typography component="h1" variant="h5">
-                        Sign in
+                        Đăng Nhập
                     </Typography>
                     <Box component="form" onSubmit={handleSubmit} noValidate sx={{ mt: 1 }}>
                         <TextField
@@ -92,7 +92,7 @@ export default function Login() {
                             required
                             fullWidth
                             id="username"
-                            label="username"
+                            label="Tên đăng nhập"
                             name="username"
                             value={users.username}
                             onChange={handleLogin}
@@ -106,7 +106,7 @@ export default function Login() {
                             name="password"
                             value={users.password}
                             onChange={handleLogin}
-                            label="Password"
+                            label="Mật khẩu"
                             type="password"
                             id="password"
                             autoComplete="current-password"
@@ -121,7 +121,7 @@ export default function Login() {
                             variant="contained"
                             sx={{ mt: 3, mb: 2 }}
                         >
-                            Sign In
+                            Đăng Nhập
                         </Button>
                         <Grid container>
                             <Grid item xs>
@@ -130,8 +130,8 @@ export default function Login() {
                                 </Link>
                             </Grid>
                             <Grid item>
-                                <Link href="#" variant="body2">
-                                    {"Don't have an account? Sign Up"}
+                                <Link href={'register'} variant="body2">
+                                    {"Bạn chưa có tài khoản? Tạo mới thôi"}
                                 </Link>
                             </Grid>
                         </Grid>

@@ -16,6 +16,8 @@ import { createTheme, ThemeProvider } from '@mui/material/styles';
 import {useState} from "react";
 import {getUser, postUser} from "../../API/apiSevice";
 import {useNavigate} from "react-router-dom";
+import {Snackbar} from "@mui/joy";
+
 
 function Copyright(props) {
     return (
@@ -35,7 +37,7 @@ function Copyright(props) {
 const defaultTheme = createTheme();
 
 export default function Register() {
-    const [users, setUsers] = useState({name:'', username:'',password:''});
+    const [users, setUsers] = useState({name:'', username:'',password:'',role:'user'});
     const navigate = useNavigate();
 
     function handleCreatAccount(e){
@@ -43,15 +45,15 @@ export default function Register() {
 
     const handleSubmit = (event) => {
         event.preventDefault();
-        if(users.name ==='' || users.username === '' || users.password ==='' ){
+        if(users.name.trim() ==='' || users.username.trim() === '' || users.password.trim() ==='' ){
             return(alert('không được để trống'));
         }
-        getUser().then((response)=>{
-            const dataUser = Array.isArray(response?.data) &&
-                response.data.some(x => x.username === users.username);
+        getUser().then((usersFromAPI)=>{
+            console.log((usersFromAPI));
+            const dataUser = Array.isArray((usersFromAPI)) &&
+                (usersFromAPI).some(x => x.username.trim().toLowerCase() === users.username.trim().toLowerCase());
             if(dataUser){
-                (alert('tên người dùng đã tồn tại'));
-                return
+              alert('tên người dùng đã tồn tại');
             }
             else{
                 postUser(users).then(()=>{
@@ -78,7 +80,7 @@ export default function Register() {
                         <LockOutlinedIcon />
                     </Avatar>
                     <Typography component="h1" variant="h5">
-                        Sign up
+                        Đăng Ký
                     </Typography>
                     <Box component="form" noValidate onSubmit={handleSubmit} sx={{ mt: 3 }}>
                         <Grid container spacing={2}>
@@ -131,15 +133,17 @@ export default function Register() {
                         </Button>
                         <Grid container justifyContent="flex-end">
                             <Grid item>
-                                <Link to={'login'} variant="body2">
-                                    Already have an account? Sign in
+                                <Link href={'login'} variant="body2">
+                                    Bạn đã có tài khoản? Đăng nhập
                                 </Link>
                             </Grid>
                         </Grid>
+
                     </Box>
                 </Box>
                 <Copyright sx={{ mt: 5 }} />
             </Container>
         </ThemeProvider>
+
     );
 }

@@ -2,7 +2,8 @@ import {Routes, Route} from "react-router-dom";
 import Register from "./Main/Register/Register";
 import Login from "./Main/Login/Login";
 import Home from "./Main/home/Home";
-import Dashboard from "./Main/Dashboard";
+import Products from "./Main/Products/Products";
+
 
 function App() {
   return (
@@ -11,7 +12,7 @@ function App() {
            <Route path="login" element={<Login />} />
            <Route path="register" element={<Register/>} />
            <Route path="/" element={<Home/>}>
-             <Route path="main" element={<Dashboard />} />
+             <Route path="main" element={<Products />} />
            </Route>
        </Routes>
 
