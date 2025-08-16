@@ -3,6 +3,7 @@ import Register from "./Main/Register/Register";
 import Login from "./Main/Login/Login";
 import Home from "./Main/home/Home";
 import Products from "./Main/Products/Products";
+import ListProducts from "./Main/home/ListProducts";
 
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
            <Route path="register" element={<Register/>} />
            <Route path="/" element={<Home/>}>
              <Route path="main" element={<Products />} />
+             <Route index element={<ListProducts />} />
            </Route>
        </Routes>
 

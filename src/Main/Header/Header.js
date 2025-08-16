@@ -14,6 +14,7 @@ export default function Header() {
         let strUser = localStorage.getItem('currentUser');
         if(strUser){
             setCurrentUser(JSON.parse(strUser));
+            console.log("Currentuser:")
         }
         else{
             navigate('/');
@@ -54,10 +55,7 @@ export default function Header() {
                         <Button color="inherit" component={Link} to="/login">Đăng Nhập</Button>
                     )}
                     {currentUser && (
-                        <>
-                            <Typography variant="body1">Xin chào, {currentUser.name}</Typography>
-                            <Button onClick={handleLogOut} color="inherit">Đăng Xuất</Button>
-                        </>
+                            <Button onClick={handleLogOut} color="inherit">Đăng Xuất ({currentUser.name})</Button>
                     )}
                 </Box>
             </Toolbar>
