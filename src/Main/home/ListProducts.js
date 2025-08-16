@@ -16,12 +16,29 @@ export default function ListProducts(){
     useEffect(()=> {
         loadProduct();
         const user = JSON.parse(localStorage.getItem("currentUser"));
+        console.log("Current user từ localStorage:", user)
         if (user) {
             setCurrentUser(user);
         }
     }, []);
 
-
+    const renderActions = (role) => {
+        switch(role) {
+            case "user":
+                return (
+                    <Button size="small" variant="contained" color="primary">Thêm vào giỏ</Button>
+                );
+            case "admin":
+                return (
+                    <>
+                        <Button size="small" variant="outlined" color="warning">Sửa</Button>
+                        <Button size="small" variant="outlined" color="error">Xóa</Button>
+                    </>
+                );
+            default:
+                return null;
+        }
+    };
 
         return (
             <Grid container spacing={3} padding={3}>
@@ -54,14 +71,10 @@ export default function ListProducts(){
                             </CardContent>
                             <CardActions>
                                 <Stack direction="row" spacing={1}>
-                                <Button size="small" variant="outlined" color="info">Chi tiết</Button>
-                                    {currentUser  && currentUser.role === 'user' &&(
-                                <Button size="small" variant="contained" color="primary">Thêm vào giỏ</Button> )}
-                                    {currentUser && currentUser.role === 'admin' &&(
-                                        <>
-                                    <Button size="small" variant="outlined" color="warning">Sửa</Button>
-                                    <Button size="small" variant="outlined" color="error">Xóa</Button>
-                                        </>  )}
+                                    <Button size="small" variant="outlined" color="info">Chi tiết</Button>
+                                    {currentUser && console.log("Đang render role:", currentUser.role)}
+                                    {currentUser && renderActions(currentUser.role)}
+
                                 </Stack>
                             </CardActions>
                         </Card>
