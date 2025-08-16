@@ -42,9 +42,9 @@ export default function Login() {
         if(users.username === '' || users.password ==='' ){
             return(alert('bạn để trống kìa'));
         }
-        getUser().then((usersFromAPI)=> {
-            const data = usersFromAPI;
-            if (!Array.isArray(data)) {
+        getUser().then((user)=> {
+            const data = user;
+            if (!data) {
                 alert('Dữ liệu người dùng không hợp lệ');
                 return;
             }
@@ -55,6 +55,7 @@ export default function Login() {
 
             if (dataUser) {
                 localStorage.setItem('currentUser', JSON.stringify(dataUser));
+
                 alert('nhập đúng rồi nè')
                 navigate('/')
             }

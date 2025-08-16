@@ -2,8 +2,8 @@ import {Routes, Route} from "react-router-dom";
 import Register from "./Main/Register/Register";
 import Login from "./Main/Login/Login";
 import Home from "./Main/home/Home";
-import Products from "./Main/Products/Products";
 import ListProducts from "./Main/home/ListProducts";
+import CartPage from "./Main/User/CartPage";
 
 
 function App() {
@@ -13,8 +13,8 @@ function App() {
            <Route path="login" element={<Login />} />
            <Route path="register" element={<Register/>} />
            <Route path="/" element={<Home/>}>
-             <Route path="main" element={<Products />} />
              <Route index element={<ListProducts />} />
+             <Route path={'cart-page/:id'} element={<CartPage />} />
            </Route>
        </Routes>
 

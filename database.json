@@ -27,55 +27,6 @@
       "username": "lap",
       "password": "23",
       "role": "user"
-    },
-    {
-      "id": "f73d",
-      "name": "Trương",
-      "username": "lap",
-      "password": "asdd",
-      "role": "user"
-    },
-    {
-      "id": "6a2d",
-      "name": "Trương",
-      "username": "lap",
-      "password": "123",
-      "role": "user"
-    },
-    {
-      "id": "bf9f",
-      "name": "Trương",
-      "username": "lap",
-      "password": "123",
-      "role": "user"
-    },
-    {
-      "id": "2801",
-      "name": "Trương",
-      "username": "lap",
-      "password": "123",
-      "role": "user"
-    },
-    {
-      "id": "cde4",
-      "name": "âsd",
-      "username": "  ",
-      "password": "123",
-      "role": "user"
-    },
-    {
-      "id": "9d1d",
-      "name": "ád",
-      "username": "sá",
-      "password": "asd",
-      "role": "user"
-    },
-    {
-      "id": "6f18",
-      "name": "ádd",
-      "username": "as",
-      "password": "asd",
-      "role": "user"
     }
   ],
   "products": [
@@ -86,7 +37,8 @@
       "price": 32000000,
       "stock": 5,
       "createdBy": "u1",
-      "createdAt": "2024-07-01T09:00:00.000Z"
+      "createdAt": "2024-07-01T09:00:00.000Z",
+      "image": "https://cdn2.cellphones.com.vn/insecure/rs:fill:358:358/q:90/plain/https://cellphones.com.vn/media/catalog/product/g/r/group_659_3__9.png"
     },
     {
       "id": "p2",
@@ -95,7 +47,8 @@
       "price": 35000000,
       "stock": 8,
       "createdBy": "u1",
-      "createdAt": "2024-07-02T10:30:00.000Z"
+      "createdAt": "2024-07-02T10:30:00.000Z",
+      "image": "https://cdn2.cellphones.com.vn/insecure/rs:fill:358:358/q:90/plain/https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-plus_1__1.png"
     },
     {
       "id": "p3",
@@ -104,7 +57,8 @@
       "price": 2500000,
       "stock": 15,
       "createdBy": "u1",
-      "createdAt": "2024-07-03T14:00:00.000Z"
+      "createdAt": "2024-07-03T14:00:00.000Z",
+      "image": "https://hacom.vn/_next/image?url=https%3A%2F%2Fhanoicomputercdn.com%2Fmedia%2Fproduct%2F66603_chuot_khong_day_logitech_mx_master_3s_graphite_usb_bluetooth_910_006561_0001_2.jpg&w=1080&q=85"
     },
     {
       "id": "p4",
@@ -113,7 +67,8 @@
       "price": 2200000,
       "stock": 12,
       "createdBy": "u1",
-      "createdAt": "2024-07-04T09:15:00.000Z"
+      "createdAt": "2024-07-04T09:15:00.000Z",
+      "image": "https://songlongmedia.com/media/product/2055_ban_phim_co_keychron_k2_songlongmedia_com__25_.jpg"
     }
   ],
   "orders": [

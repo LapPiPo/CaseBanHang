@@ -4,6 +4,7 @@ import {Divider, Stack} from "@mui/joy";
 import {useEffect, useState} from "react";
 import {getProducts} from "../../API/apiSevice";
 import Grid from "@mui/material/Grid";
+import {addToCart} from "../helpers/cartUtils";
 
 export default function ListProducts(){
     const [products, setProducts] = useState([]);
@@ -22,23 +23,6 @@ export default function ListProducts(){
         }
     }, []);
 
-    const renderActions = (role) => {
-        switch(role) {
-            case "user":
-                return (
-                    <Button size="small" variant="contained" color="primary">Thêm vào giỏ</Button>
-                );
-            case "admin":
-                return (
-                    <>
-                        <Button size="small" variant="outlined" color="warning">Sửa</Button>
-                        <Button size="small" variant="outlined" color="error">Xóa</Button>
-                    </>
-                );
-            default:
-                return null;
-        }
-    };
 
         return (
             <Grid container spacing={3} padding={3}>
@@ -48,7 +32,13 @@ export default function ListProducts(){
                                 },
                             }}
                         >
-                            <CardMedia component="img" height="200" image={''} alt={''} sx={{ objectFit: 'cover' }}
+                            <CardMedia
+                                component="img"
+                                height="200"
+                                image={product.image}
+                                alt={product.name}
+                                sx={{ objectFit: "contain", backgroundColor: "#fff" }}
+
                             />
                             <CardContent>
                                 <Typography variant="h6" fontWeight={700} gutterBottom color="primary"
@@ -72,8 +62,18 @@ export default function ListProducts(){
                             <CardActions>
                                 <Stack direction="row" spacing={1}>
                                     <Button size="small" variant="outlined" color="info">Chi tiết</Button>
-                                    {currentUser && console.log("Đang render role:", currentUser.role)}
-                                    {currentUser && renderActions(currentUser.role)}
+
+                                    {currentUser && currentUser.role === "user" && (
+                                    <Button size="small" variant="contained" color="primary"  onClick={() => addToCart(product)}
+                                    >Thêm vào giỏ</Button>
+                                    )}
+
+                                    {currentUser && currentUser.role === "admin" && (
+                                        <>
+                                    <Button size="small" variant="outlined" color="warning">Sửa</Button>
+                                    <Button size="small" variant="outlined" color="error">Xóa</Button>
+                                        </>
+                                    )}
 
                                 </Stack>
                             </CardActions>

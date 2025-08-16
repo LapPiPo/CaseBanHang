@@ -4,8 +4,6 @@ import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 import CssBaseline from '@mui/material/CssBaseline';
 import TextField from '@mui/material/TextField';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
 import Link from '@mui/material/Link';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
@@ -16,7 +14,6 @@ import { createTheme, ThemeProvider } from '@mui/material/styles';
 import {useState} from "react";
 import {getUser, postUser} from "../../API/apiSevice";
 import {useNavigate} from "react-router-dom";
-import {Snackbar} from "@mui/joy";
 
 
 function Copyright(props) {
@@ -48,10 +45,9 @@ export default function Register() {
         if(users.name.trim() ==='' || users.username.trim() === '' || users.password.trim() ==='' ){
             return(alert('không được để trống'));
         }
-        getUser().then((usersFromAPI)=>{
-            console.log((usersFromAPI));
-            const dataUser = Array.isArray((usersFromAPI)) &&
-                (usersFromAPI).some(x => x.username.trim().toLowerCase() === users.username.trim().toLowerCase());
+        getUser().then((user)=>{
+            console.log((user));
+            const dataUser =(user).some(x => x.username.trim().toLowerCase() === users.username.trim().toLowerCase());
             if(dataUser){
               alert('tên người dùng đã tồn tại');
             }
