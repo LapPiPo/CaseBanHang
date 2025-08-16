@@ -1,8 +1,7 @@
-import {Component, useEffect, useState} from 'react';
+import { useEffect, useState} from 'react';
 import {AppBar, Toolbar, Typography, IconButton, Button, Badge, Box,
 } from '@mui/material';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import MenuIcon from '@mui/icons-material/Menu';
 import {useNavigate} from "react-router-dom";
 import { Link } from "react-router-dom";
 
@@ -12,18 +11,19 @@ export default function Header() {
     const navigate = useNavigate();
 
     useEffect(()=>{
-        let struser = localStorage.getItem('currentUser');
-        if(struser){
-            setCurrentUser(JSON.parse(struser));
+        let strUser = localStorage.getItem('currentUser');
+        if(strUser){
+            setCurrentUser(JSON.parse(strUser));
         }
         else{
-            navigate('/login');
+            navigate('/');
         }
     },[])
 
     function handleLogOut(){
         localStorage.removeItem('currentUser');
-        navigate('/login');
+        setCurrentUser(null);
+        navigate('/');
     }
 
     return (
@@ -38,7 +38,7 @@ export default function Header() {
 
 
                 <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 2 }}>
-                    <Button color="inherit"> <Link to='/'>Trang chủ</Link> </Button>
+                    <Button color="inherit" component={Link} to="/"> Trang chủ </Button>
                     {/*<Button color="inherit">Sản phẩm</Button>*/}
                     {/*<Button color="inherit">Khuyến mãi</Button>*/}
                     <Button color="inherit">Liên hệ</Button>
@@ -50,7 +50,15 @@ export default function Header() {
                             <ShoppingCartIcon />
                         </Badge>
                     </IconButton>
-                    <Button color="inherit">Đăng nhập</Button>
+                    {!currentUser && (
+                        <Button color="inherit" component={Link} to="/login">Đăng Nhập</Button>
+                    )}
+                    {currentUser && (
+                        <>
+                            <Typography variant="body1">Xin chào, {currentUser.name}</Typography>
+                            <Button onClick={handleLogOut} color="inherit">Đăng Xuất</Button>
+                        </>
+                    )}
                 </Box>
             </Toolbar>
         </AppBar>
