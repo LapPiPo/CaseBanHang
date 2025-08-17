@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Typography, Card, CardContent, CardMedia, Button } from "@mui/material";
-import {deleteProducts} from "../../API/apiSevice";
 
 export default function CartPage() {
     const [cartItems, setCartItems] = useState([]);
@@ -19,8 +18,8 @@ export default function CartPage() {
         const cartKey = `cart_${user.id}`;
         const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
 
-        const updatedCart = cart.filter(item => item.id !== id);
-        localStorage.setItem(cartKey, JSON.stringify(updatedCart));
+        const updatedCart = cart.filter(item => item.id !== id); //xóa
+        localStorage.setItem(cartKey, JSON.stringify(updatedCart)); //ghi đè
         setCartItems(updatedCart);
 
         window.dispatchEvent(new Event("cartUpdated")); // cập nhật Header

@@ -1,17 +1,23 @@
-import {Card, CardMedia, CardContent, Typography, CardActions, Button,
-} from '@mui/material';
-import {Divider, Stack} from "@mui/joy";
+import {
+    Card, CardMedia, CardContent, Typography, CardActions, Button
+    } from '@mui/material';
+import { Divider, Stack} from "@mui/joy";
 import {useEffect, useState} from "react";
-import {getProducts} from "../../API/apiSevice";
+import {deleteProducts, getProducts} from "../../API/apiSevice";
 import Grid from "@mui/material/Grid";
 import {addToCart} from "../helpers/cartUtils";
+import NotiDeleteAction from "../helpers/notiDeleteAction";
+import {Link} from "react-router-dom";
+
 
 export default function ListProducts(){
+
     const [products, setProducts] = useState([]);
     const [currentUser, setCurrentUser] = useState(null);
 
     function loadProduct() {
-        getProducts().then(products => setProducts(products));
+        getProducts().then(products =>
+            setProducts(products));
     }
 
     useEffect(()=> {
@@ -24,7 +30,9 @@ export default function ListProducts(){
     }, []);
 
 
-        return (
+
+
+    return (
             <Grid container spacing={3} padding={3}>
                 {products.map((product) => (
                     <Grid item xs={12} sm={6} md={4}  key={product.id}>
@@ -61,7 +69,7 @@ export default function ListProducts(){
                             </CardContent>
                             <CardActions>
                                 <Stack direction="row" spacing={1}>
-                                    <Button size="small" variant="outlined" color="info">Chi tiết</Button>
+                                    <Button  component={Link} to={`/detail-product/${product.id}`} size="small" variant="outlined" color="info">Chi tiết</Button>
 
                                     {currentUser && currentUser.role === "user" && (
                                     <Button size="small" variant="contained" color="primary"  onClick={() => addToCart(product)}
@@ -71,15 +79,15 @@ export default function ListProducts(){
                                     {currentUser && currentUser.role === "admin" && (
                                         <>
                                     <Button size="small" variant="outlined" color="warning">Sửa</Button>
-                                    <Button size="small" variant="outlined" color="error">Xóa</Button>
+                                     <NotiDeleteAction productId={product.id} onDeleted={loadProduct}
+                                            />
                                         </>
                                     )}
-
                                 </Stack>
                             </CardActions>
                         </Card>
                     </Grid>
                 ))}
             </Grid>
-        );
+    );
 }

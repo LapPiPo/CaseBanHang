@@ -69,6 +69,15 @@
       "createdBy": "u1",
       "createdAt": "2024-07-04T09:15:00.000Z",
       "image": "https://songlongmedia.com/media/product/2055_ban_phim_co_keychron_k2_songlongmedia_com__25_.jpg"
+    },
+    {
+      "id": "8253",
+      "name": "Iphone 16 Pro Max",
+      "description": "",
+      "price": "25000000",
+      "stock": "10",
+      "image": "https://cdn.tgdd.vn/Products/Images/42/329149/iphone-16-pro-max-sa-mac-thumb-1-600x600.jpg",
+      "imageFile": null
     }
   ],
   "orders": [

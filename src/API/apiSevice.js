@@ -10,6 +10,8 @@ export async function postUser(user){
 }
 export async function getProducts(){
     let response = await axios.get(URL_PRODUCTS);
+    console.log("Dữ liệu nhận được từ API:", response.data)
+
     return response.data;
 }
 export async function postProducts(product){
