@@ -6,6 +6,7 @@ import ListProducts from "./Main/home/ListProducts";
 import CartPage from "./Main/User/CartPage";
 import AddProduct from "./Main/Products/AddProduct";
 import ProductDetailPage from "./Main/Products/ProductDetailPage";
+import EditProductPage from "./Main/Products/EditProducts";
 
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
              <Route path={'cart-page/:id'} element={<CartPage />}/>
              <Route path={'add-product'} element={<AddProduct />}/>
              <Route path={'detail-product/:id'} element={<ProductDetailPage/>}/>
+             <Route path={'edit-product/:id'} element={<EditProductPage/>}/>
            </Route>
        </Routes>
 

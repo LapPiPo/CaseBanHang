@@ -40,9 +40,9 @@ export default function ProductDetailPage() {
                 {/* Nút quay lại */}
                 <IconButton
                     onClick={() => navigate(-1)}
-                    sx={{ position: "absolute", bottom: 40, left: "20%" }}
-                >
-                    <ArrowBackIcon /> Quay lại
+                    sx={{color: "primary.main", "&:hover": {backgroundColor: "primary.light", transform: "scale(1.05)",}, transition: "all 0.3s ease",}}>
+                    <ArrowBackIcon />
+                    <Typography sx={{ ml: 1 }}>Quay lại</Typography>
                 </IconButton>
 
                 <Paper elevation={3} sx={{ display: "flex", gap: 4, p: 4 }}>
@@ -74,7 +74,7 @@ export default function ProductDetailPage() {
 
                             {currentUser?.role === "admin" && (
                                 <>
-                                    <Button variant="contained" color="warning">
+                                    <Button  component={Link} to={`/edit-product/${product.id}`} variant="contained" color="warning">
                                         Sửa
                                     </Button>
                                     <NotiDeleteAction productId={product.id} onDeleted={() => navigate(-1)}

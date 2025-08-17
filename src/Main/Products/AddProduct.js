@@ -48,10 +48,8 @@ export default function AddProduct(){
         postProducts(product).then(() => {
             setOpenSnackbar(true);
             navigate("/")
-
         })
     }
-
     function handleConfirmNo() {
         setOpenConfirm(false);
     }
