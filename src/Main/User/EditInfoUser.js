@@ -67,14 +67,14 @@ export default function EditInfoUser() {
 
     return (
         <Box sx={{ maxWidth: 500, margin: "auto", mt: 4, px: 2 }}>
-            <Typography variant="h6">Tên người dùng: {formData.name}</Typography>
+            <Typography variant="h6">Tên người nhận hàng: {user.name}</Typography>
             <Typography variant="h6">Số điện thoại: {formData.phone}</Typography>
             <Typography variant="h6">Địa chỉ: {formData.address}</Typography>
 
             {isEditing && (
                 <Box sx={{ mt: 2 }}>
                     <TextField
-                        label="Tên người dùng"
+                        label="Tên người nhận hàng"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
