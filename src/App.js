@@ -7,6 +7,8 @@ import CartPage from "./Main/User/CartPage";
 import AddProduct from "./Main/Products/AddProduct";
 import ProductDetailPage from "./Main/Products/ProductDetailPage";
 import EditProductPage from "./Main/Products/EditProducts";
+import EditUser from "./Main/User/EditUser";
+import EditInfoUser from "./Main/User/EditInfoUser";
 
 
 function App() {
@@ -21,6 +23,8 @@ function App() {
              <Route path={'add-product'} element={<AddProduct />}/>
              <Route path={'detail-product/:id'} element={<ProductDetailPage/>}/>
              <Route path={'edit-product/:id'} element={<EditProductPage/>}/>
+             <Route path={'edit-user/:id'} element={<EditUser/>}/>
+             <Route path={'edit-info/:id'} element={<EditInfoUser/>}/>
            </Route>
        </Routes>
 

@@ -9,8 +9,8 @@ export async function getUser(){
 export async function postUser(user){
     return await axios.post(URL_USERS, user);
 }
-export async function putUser(id, product){
-    return await axios.put(`${URL_USERS}/${id}`, product);
+export async function putUser(id, user){
+    return await axios.put(`${URL_USERS}/${id}`, user);
 }
 export async function deleteUser(id){
     return await axios.delete(`${URL_USERS}/${id}`);

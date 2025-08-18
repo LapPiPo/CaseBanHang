@@ -88,17 +88,14 @@ export default function Login() {
                         Đăng Nhập
                     </Typography>
                     <Box component="form" onSubmit={handleSubmit} noValidate sx={{ mt: 1 }}>
-                        <TextField
-                            margin="normal"
-                            required
-                            fullWidth
+                        <TextField margin="normal" required fullWidth autoFocus
                             id="username"
                             label="Tên đăng nhập"
                             name="username"
                             value={users.username}
                             onChange={handleLogin}
                             autoComplete="username"
-                            autoFocus
+
                         />
                         <TextField
                             margin="normal"

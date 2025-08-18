@@ -73,20 +73,20 @@ export default function EditProductPage() {
             </Typography>
 
             <TextField label="Tên sản phẩm" margin="normal" fullWidth
-                name="name" value={product.name} onChange={handleChange}
+                       name="name" value={product.name} onChange={handleChange}
             />
             <TextField label="Mô tả" rows={3} fullWidth margin="normal" multiline
-                name="description" value={product.description} onChange={handleChange}
+                       name="description" value={product.description} onChange={handleChange}
             />
             <TextField
                 label="Giá" fullWidth margin="normal"
                 name="price" type="number" value={product.price} onChange={handleChange}
             />
             <TextField label="Số lượng" fullWidth margin="normal"
-                name="stock" type="number" value={product.stock} onChange={handleChange}
+                       name="stock" type="number" value={product.stock} onChange={handleChange}
             />
             <TextField label="Link ảnh" fullWidth margin="normal"
-                name="image" value={product.image} onChange={handleChange}
+                       name="image" value={product.image} onChange={handleChange}
             />
 
             {/* Preview ảnh */}

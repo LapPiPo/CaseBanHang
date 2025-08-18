@@ -1,6 +1,9 @@
 import {
-    MenuItem, Select, Card, CardMedia, CardContent, Typography, CardActions, Button, Box, Paper,FormControl,InputLabel
+    MenuItem, Select, Card, CardMedia, CardContent, Typography, CardActions, Button,
+    Box, Paper, FormControl, Collapse, ListItemText, IconButton, List, ListItemButton, ListItem
 } from '@mui/material';
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import {Divider, Stack} from "@mui/joy";
 import {useEffect, useState} from "react";
 import {getProducts} from "../../API/apiSevice";
@@ -17,7 +20,7 @@ export default function ListProducts(){
     const [currentUser, setCurrentUser] = useState(null);
     const [search, setSearch] = useState("");
     const [sortProduct, setSortProduct] = useState(null);
-
+    const [expanded, setExpanded] = useState(false);
 
     function loadProduct() {
         getProducts().then(products =>
@@ -45,10 +48,6 @@ export default function ListProducts(){
                 return [...list].sort((a, b) => b.price - a.price);}
         return list;
         }
-
-
-
-
 
     return (
         <Box sx={{ display: "flex", gap: 3, px: 3, py: 2 }}>
@@ -93,8 +92,7 @@ export default function ListProducts(){
                         <Grid item xs={12} sm={6} md={4} key={product.id}>
                             <Card sx={{borderRadius: 4, boxShadow: 2, transition: "transform 0.3s", "&:hover": { transform: "scale(1.03)" },}}>
                                 <CardMedia
-                                    height="200"
-                                    sx={{ objectFit: "contain", backgroundColor: "#fff" }}
+                                    height="200" sx={{ objectFit: "contain", backgroundColor: "#fff" }}
                                     component="img"
                                     image={product.image}
                                     alt={product.name}
@@ -108,7 +106,8 @@ export default function ListProducts(){
 
                                     <Typography variant="body1" fontWeight={600} color="error" gutterBottom
                                     >
-                                        Giá: {product.price.toLocaleString()} đ
+                                        Giá: {Number(product.price).toLocaleString()} đ
+
                                     </Typography>
 
                                     <Typography variant="body2" color="text.secondary" gutterBottom>
@@ -134,7 +133,7 @@ export default function ListProducts(){
                                             </Button>
                                         )}
 
-                                        {currentUser?.role === "admin" && (
+                                        {currentUser !== null && (currentUser.role === "admin" && (
                                             <>
                                                 <Button component={Link} to={`/edit-product/${product.id}`}
                                                     size="small" variant="outlined" color="warning"
@@ -144,7 +143,7 @@ export default function ListProducts(){
                                                 <NotiDeleteAction productId={product.id} onDeleted={loadProduct}
                                                 />
                                             </>
-                                        )}
+                                        ))}
                                     </Stack>
                                 </CardActions>
                             </Card>
@@ -155,28 +154,69 @@ export default function ListProducts(){
 
             {/* Sidebar phải */}
             <Box sx={{ width: "20%", minWidth: 200 }}>
-                <Typography variant="h6" gutterBottom>
-                    Người dùng
-                </Typography>
                 <Paper sx={{ p: 2, mb: 3 }}>
-                    <Typography variant="body1">
-                        {currentUser?.name || "Chưa đăng nhập"}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                        Vai trò: {currentUser?.role || "guest"}
-                    </Typography>
-                </Paper>
+                    <List dense>
+                        {currentUser?.role === "user" && (
+                            <>
+                                <ListItem
+                                    secondaryAction={
+                                        <IconButton onClick={() => setExpanded(!expanded)}>
+                                            {expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                                        </IconButton>
+                                    }
+                                >
+                                    <ListItemText primary="Thông tin khách hàng" />
+                                </ListItem>
+                            </>
+                        )}
 
-                <Typography variant="h6" gutterBottom>
-                    Đơn hàng
-                </Typography>
-                <Paper sx={{ p: 2 }}>
-                    <Typography variant="body2" color="text.secondary">
-                        Tổng sản phẩm: {/* có thể tính từ giỏ hàng */}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                        Tổng tiền: {/* có thể tính từ giỏ hàng */}
-                    </Typography>
+                        {currentUser?.role === "admin" && (
+                            <>
+                                <ListItem
+                                    secondaryAction={
+                                        <IconButton onClick={() => setExpanded(!expanded)}>
+                                            {expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                                        </IconButton>
+                                    }>
+                                    <ListItemText primary="Admin quản lý thông tin" />
+                                </ListItem>
+                            </>
+                        )}
+                    </List>
+
+                    <Collapse in={expanded} timeout="auto" unmountOnExit>
+                        <List dense component="div" disablePadding>
+                            <ListItem disablePadding>
+                                {currentUser !== null && (
+                                    <ListItemButton component={Link}  to={`/edit-user/${currentUser.id}`}>
+                                    <ListItemText primary="Chỉnh sửa thông tin cá nhân" />
+                                </ListItemButton>)}
+                            </ListItem>
+
+                            {currentUser?.role === "user" && (
+                                <ListItem disablePadding>
+                                    <ListItemButton component={Link}  to={`/edit-info/${currentUser.id}`}>
+                                        <ListItemText primary="Thông tin địa chỉ" />
+                                    </ListItemButton>
+                                </ListItem>
+                            )}
+
+                            {currentUser?.role === "admin" && (
+                                <>
+                                    <ListItem disablePadding>
+                                        <ListItemButton component={Link} to="/customers">
+                                            <ListItemText primary="Thông tin khách hàng" />
+                                        </ListItemButton>
+                                    </ListItem>
+                                    <ListItem disablePadding>
+                                        <ListItemButton component={Link} to="/orders">
+                                            <ListItemText primary="Danh sách đơn hàng" />
+                                        </ListItemButton>
+                                    </ListItem>
+                                </>
+                            )}
+                        </List>
+                    </Collapse>
                 </Paper>
             </Box>
         </Box>
