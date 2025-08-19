@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import {
     Box, Grid, Typography, Paper,
-    List, ListItem, Divider, InputLabel, Select, MenuItem, IconButton,
+    List, ListItem, InputLabel, Select, MenuItem, IconButton,
 } from "@mui/material";
 import { getOrder, getProducts } from "../../API/apiSevice";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -88,7 +88,7 @@ export default function Orders() {
                         >
                             <MenuItem value="all">Tất cả</MenuItem>
                             <MenuItem value="pending">Đang xử lý</MenuItem>
-                            <MenuItem value="shipped">Đã gửi</MenuItem>
+                            <MenuItem value="cancelled">Đã hủy</MenuItem>
                             <MenuItem value="delivered">Đã giao</MenuItem>
                         </Select>
                     </Paper>

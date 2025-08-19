@@ -217,7 +217,7 @@ export default function ListProducts(){
                                                 </ListItemButton>
                                             </ListItem>
                                             <ListItem disablePadding>
-                                                <ListItemButton component={Link} to="/orders">
+                                                <ListItemButton component={Link} to={`/orders-admin/${currentUser.id}`}>
                                                     <ListItemText primary="Danh sách đơn hàng" />
                                                 </ListItemButton>
                                             </ListItem>

@@ -4,12 +4,13 @@ import Login from "./Main/Login/Login";
 import Home from "./Main/home/Home";
 import ListProducts from "./Main/home/ListProducts";
 import CartPage from "./Main/User/CartPage";
-import AddProduct from "./Main/Products/AddProduct";
-import ProductDetailPage from "./Main/Products/ProductDetailPage";
-import EditProductPage from "./Main/Products/EditProducts";
+import AddProduct from "./Main/Admin/AddProduct";
+import ProductDetailPage from "./Main/home/ProductDetailPage";
+import EditProductPage from "./Main/Admin/EditProducts";
 import EditUser from "./Main/User/EditUser";
 import EditInfoUser from "./Main/User/EditInfoUser";
 import Orders from "./Main/User/Orders";
+import OrdersAdmin from "./Main/Admin/OrdersAdmin";
 
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
              <Route path={'edit-user/:id'} element={<EditUser/>}/>
              <Route path={'edit-info/:id'} element={<EditInfoUser/>}/>
              <Route path={'orders-user/:id'} element={<Orders/>}/>
+             <Route path={'orders-admin/:id'} element={<OrdersAdmin/>}/>
            </Route>
        </Routes>
 
