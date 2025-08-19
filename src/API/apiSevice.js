@@ -1,5 +1,5 @@
 import axios from "axios";
-import {URL_PRODUCTS, URL_USERS} from "./URL";
+import {URL_ORDER, URL_ORDERS, URL_PRODUCTS, URL_USERS} from "./URL";
 
 //quản lý user
 export async function getUser(){
@@ -19,8 +19,6 @@ export async function deleteUser(id){
 //quản lý ản phẩm
 export async function getProducts(){
     let response = await axios.get(URL_PRODUCTS);
-    console.log("Dữ liệu nhận được từ API:", response.data)
-
     return response.data;
 }
 export async function postProducts(product){
@@ -31,4 +29,19 @@ export async function putProducts(id, product){
 }
 export async function deleteProducts(id){
     return await axios.delete(`${URL_PRODUCTS}/${id}`);
+}
+
+//quản lý đơn hàng
+export async function getOrder(){
+    let response = await axios.get(URL_ORDERS);
+    return response.data;
+}
+export async function postOrder(order){
+    return await axios.post(URL_ORDERS, order);
+}
+export async function putOrder(id, order){
+    return await axios.put(`${URL_ORDERS}/${id}`, order);
+}
+export async function deleteOrder(id){
+    return await axios.delete(`${URL_ORDERS}/${id}`);
 }

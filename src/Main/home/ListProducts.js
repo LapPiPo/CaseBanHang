@@ -155,68 +155,78 @@ export default function ListProducts(){
             {/* Sidebar phải */}
             <Box sx={{ width: "20%", minWidth: 200 }}>
                 <Paper sx={{ p: 2, mb: 3 }}>
-                    <List dense>
-                        {currentUser?.role === "user" && (
-                            <>
-                                <ListItem
-                                    secondaryAction={
-                                        <IconButton onClick={() => setExpanded(!expanded)}>
-                                            {expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-                                        </IconButton>
-                                    }
-                                >
-                                    <ListItemText primary="Thông tin khách hàng" />
-                                </ListItem>
-                            </>
-                        )}
-
-                        {currentUser?.role === "admin" && (
-                            <>
-                                <ListItem
-                                    secondaryAction={
-                                        <IconButton onClick={() => setExpanded(!expanded)}>
-                                            {expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-                                        </IconButton>
-                                    }>
-                                    <ListItemText primary="Admin quản lý thông tin" />
-                                </ListItem>
-                            </>
-                        )}
-                    </List>
-
-                    <Collapse in={expanded} timeout="auto" unmountOnExit>
-                        <List dense component="div" disablePadding>
-                            <ListItem disablePadding>
-                                {currentUser !== null && (
-                                    <ListItemButton component={Link}  to={`/edit-user/${currentUser.id}`}>
-                                    <ListItemText primary="Chỉnh sửa thông tin cá nhân" />
-                                </ListItemButton>)}
-                            </ListItem>
-
-                            {currentUser?.role === "user" && (
-                                <ListItem disablePadding>
-                                    <ListItemButton component={Link}  to={`/edit-info/${currentUser.id}`}>
-                                        <ListItemText primary="Thông tin địa chỉ" />
-                                    </ListItemButton>
-                                </ListItem>
-                            )}
-
-                            {currentUser?.role === "admin" && (
+                    {currentUser && (
+                        <List dense>
+                            {/* USER SECTION */}
+                            {currentUser.role === "user" && (
                                 <>
                                     <ListItem disablePadding>
-                                        <ListItemButton component={Link} to="/customers">
+                                        <ListItemButton onClick={() => setExpanded(expanded === "user" ? null : "user")}>
                                             <ListItemText primary="Thông tin khách hàng" />
+                                            <IconButton edge="end">
+                                                {expanded === "user" ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                                            </IconButton>
                                         </ListItemButton>
                                     </ListItem>
+
+                                    <Collapse in={expanded === "user"} timeout="auto" unmountOnExit>
+                                        <List component="div" disablePadding dense>
+                                            <ListItem disablePadding>
+                                                <ListItemButton component={Link} to={`/edit-user/${currentUser.id}`}>
+                                                    <ListItemText primary="Chỉnh sửa thông tin cá nhân" />
+                                                </ListItemButton>
+                                            </ListItem>
+                                            <ListItem disablePadding>
+                                                <ListItemButton component={Link} to={`/edit-info/${currentUser.id}`}>
+                                                    <ListItemText primary="Thông tin địa chỉ" />
+                                                </ListItemButton>
+                                            </ListItem>
+                                            <ListItem disablePadding>
+                                                <ListItemButton component={Link}  to={`/orders-user/${currentUser.id}`}>
+
+                                                <ListItemText primary="Thông tin đơn hàng" />
+                                                </ListItemButton>
+                                            </ListItem>
+                                        </List>
+                                    </Collapse>
+                                </>
+                            )}
+
+                            {/* ADMIN SECTION */}
+                            {currentUser.role === "admin" && (
+                                <>
                                     <ListItem disablePadding>
-                                        <ListItemButton component={Link} to="/orders">
-                                            <ListItemText primary="Danh sách đơn hàng" />
+                                        <ListItemButton onClick={() => setExpanded(expanded === "admin" ? null : "admin")}>
+                                            <ListItemText primary="Admin quản lý thông tin" />
+                                            <IconButton edge="end">
+                                                {expanded === "admin" ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                                            </IconButton>
                                         </ListItemButton>
                                     </ListItem>
+
+                                    <Collapse in={expanded === "admin"} timeout="auto" unmountOnExit>
+                                        <List component="div" disablePadding dense>
+                                            <ListItem disablePadding>
+                                                <ListItemButton component={Link} to={`/edit-user/${currentUser.id}`}>
+                                                    <ListItemText primary="Chỉnh sửa thông tin cá nhân" />
+                                                </ListItemButton>
+                                            </ListItem>
+                                            <ListItem disablePadding>
+                                                <ListItemButton component={Link} to="/customers">
+                                                    <ListItemText primary="Thông tin khách hàng" />
+                                                </ListItemButton>
+                                            </ListItem>
+                                            <ListItem disablePadding>
+                                                <ListItemButton component={Link} to="/orders">
+                                                    <ListItemText primary="Danh sách đơn hàng" />
+                                                </ListItemButton>
+                                            </ListItem>
+                                        </List>
+                                    </Collapse>
                                 </>
                             )}
                         </List>
-                    </Collapse>
+                    )}
                 </Paper>
             </Box>
         </Box>

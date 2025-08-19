@@ -55,15 +55,7 @@ export default function EditProductPage() {
         <Box sx={{ maxWidth: 600, margin: "auto", mt: 4 }}>
             <IconButton
                 onClick={() => navigate(-1)}
-                sx={{
-                    color: "primary.main",
-                    "&:hover": {
-                        backgroundColor: "primary.light",
-                        transform: "scale(1.05)",
-                    },
-                    transition: "all 0.3s ease",
-                }}
-            >
+                sx={{color: "primary.main", "&:hover": {backgroundColor: "primary.light", transform: "scale(1.05)",}, transition: "all 0.3s ease",}}>
                 <ArrowBackIcon />
                 <Typography sx={{ ml: 1 }}>Quay lại</Typography>
             </IconButton>
