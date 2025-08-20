@@ -6,7 +6,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import {Divider, Stack} from "@mui/joy";
 import {useEffect, useState} from "react";
-import {getProducts} from "../../API/apiSevice";
+import {getProducts, postOrder} from "../../API/apiSevice";
 import Grid from "@mui/material/Grid";
 import {addToCart} from "../helpers/cartUtils";
 import NotiDeleteAction from "../helpers/notiDeleteAction";
@@ -30,7 +30,6 @@ export default function ListProducts(){
     useEffect(()=> {
         loadProduct();
         const user = JSON.parse(localStorage.getItem("currentUser"));
-        console.log("Current user từ localStorage:", user)
         if (user) {
             setCurrentUser(user);
         }
