@@ -24,12 +24,12 @@ export default function ProductDetailPage() {
         getProducts().then((data) => {
             const found = data.find((p) => String(p.id) === String(id));
             setProduct(found);
-
-            const strUser = localStorage.getItem("currentUser");
-            if (strUser) {
-                setCurrentUser(JSON.parse(strUser));
-            }
         });
+
+        const strUser = localStorage.getItem("currentUser");
+        if (strUser) {
+            setCurrentUser(JSON.parse(strUser));
+        }
     }, [id]);
 
     function newOrder(product) {
@@ -91,29 +91,14 @@ export default function ProductDetailPage() {
                 <Grid item xs={12} md={8}>
                     <Box sx={{ position: "relative" }}>
                         {/* Nút quay lại */}
-                        <IconButton
-                            onClick={() => navigate(-1)}
-                            sx={{
-                                color: "primary.main",
-                                "&:hover": {
-                                    backgroundColor: "primary.light",
-                                    transform: "scale(1.05)",
-                                },
-                                transition: "all 0.3s ease",
-                                mb: 2,
-                            }}
+                        <IconButton onClick={() => navigate(-1)} sx={{color: "primary.main", "&:hover": {backgroundColor: "primary.light", transform: "scale(1.05)",}, transition: "all 0.3s ease", mb: 2,}}
                         >
                             <ArrowBackIcon />
                             <Typography sx={{ ml: 1 }}>Quay lại</Typography>
                         </IconButton>
 
                         <Paper elevation={3} sx={{ display: "flex", gap: 4, p: 4, flexWrap: "wrap" }}>
-                            {/* Ảnh sản phẩm */}
-                            <Box
-                                sx={{
-                                    flex: 1,
-                                    display: "flex",
-                                    flexDirection: "column",
+                            {/* Ảnh sản phẩm */}<Box sx={{flex: 1, display: "flex", flexDirection: "column",
                                     alignItems: "center",
                                     minWidth: 250,
                                 }}
@@ -204,6 +189,7 @@ export default function ProductDetailPage() {
                 </Grid>
 
                 {/* Sidebar phải */}
+                {currentUser && (
                 <Grid item xs={12} md={2}>
                     <Box sx={{height: "100%", backgroundColor: "#f5f5f5", p: 2, borderLeft: "1px solid #ccc",}}>
                         <ListItem disablePadding>
@@ -215,28 +201,31 @@ export default function ProductDetailPage() {
                             </ListItemButton>
                         </ListItem>
 
-                        <Collapse in={expanded === "user"} timeout="auto" unmountOnExit>
-                            <List component="div" disablePadding dense>
-                                <ListItem disablePadding>
-                                    <ListItemButton component={Link} to={`/edit-user/${currentUser.id}`}>
-                                        <ListItemText primary="Chỉnh sửa thông tin cá nhân" />
-                                    </ListItemButton>
-                                </ListItem>
-                                <ListItem disablePadding>
-                                    <ListItemButton component={Link} to={`/edit-info/${currentUser.id}`}>
-                                        <ListItemText primary="Thông tin địa chỉ" />
-                                    </ListItemButton>
-                                </ListItem>
-                                <ListItem disablePadding>
-                                    <ListItemButton component={Link}  to={`/orders-user/${currentUser.id}`}>
+                        {currentUser && (
+                            <Collapse in={expanded === "user"} timeout="auto" unmountOnExit>
+                                <List component="div" disablePadding dense>
+                                    <ListItem disablePadding>
+                                        <ListItemButton component={Link} to={`/edit-user/${currentUser.id}`}>
+                                            <ListItemText primary="Chỉnh sửa thông tin cá nhân" />
+                                        </ListItemButton>
+                                    </ListItem>
+                                    <ListItem disablePadding>
+                                        <ListItemButton component={Link} to={`/edit-info/${currentUser.id}`}>
+                                            <ListItemText primary="Thông tin địa chỉ" />
+                                        </ListItemButton>
+                                    </ListItem>
+                                    <ListItem disablePadding>
+                                        <ListItemButton component={Link} to={`/orders-user/${currentUser.id}`}>
+                                            <ListItemText primary="Thông tin đơn hàng" />
+                                        </ListItemButton>
+                                    </ListItem>
+                                </List>
+                            </Collapse>
+                        )}
 
-                                        <ListItemText primary="Thông tin đơn hàng" />
-                                    </ListItemButton>
-                                </ListItem>
-                            </List>
-                        </Collapse>
                     </Box>
                 </Grid>
+                )}
             </Grid>
         </Box>
     );
