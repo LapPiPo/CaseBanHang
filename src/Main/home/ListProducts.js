@@ -152,9 +152,11 @@ export default function ListProducts(){
             </Box>
 
             {/* Sidebar phải */}
+
             <Box sx={{ width: "20%", minWidth: 200 }}>
+                {currentUser && (
                 <Paper sx={{ p: 2, mb: 3 }}>
-                    {currentUser && (
+
                         <List dense>
                             {/* USER SECTION */}
                             {currentUser.role === "user" && (
@@ -225,8 +227,8 @@ export default function ListProducts(){
                                 </>
                             )}
                         </List>
-                    )}
                 </Paper>
+                )}
             </Box>
         </Box>
     );
