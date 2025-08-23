@@ -4,21 +4,21 @@ import {
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import {Link, useNavigate, useParams} from "react-router-dom";
 import { useState, useEffect } from "react";
-import {getProducts, postOrder} from "../../API/apiSevice";
+import {getProducts} from "../../API/apiSevice";
 import {addToCart} from "../helpers/cartUtils";
 import NotiDeleteAction from "../helpers/notiDeleteAction";
-import { v4 as uuidv4 } from "uuid"
-
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Grid from "@mui/material/Grid";
+import {newOrder} from "../helpers/createNameOrders";
 
 export default function ProductDetailPage() {
     const { id } = useParams();
     const navigate = useNavigate();
-    const [product, setProduct] = useState(null);
     const [currentUser, setCurrentUser] = useState(null);
     const [expanded, setExpanded] = useState(false);
+    const [quantity, setQuantity] = useState(0);
+    const [product, setProduct] = useState(null);
 
     useEffect(() => {
         getProducts().then((data) => {
@@ -31,35 +31,6 @@ export default function ProductDetailPage() {
             setCurrentUser(JSON.parse(strUser));
         }
     }, [id]);
-
-    function newOrder(product) {
-        if (!currentUser) {
-            alert("Bạn cần đăng nhập trước khi mua hàng!");
-            return;
-        }
-
-        if (!product || !product.id) {
-            alert("Không thể tạo đơn hàng vì sản phẩm không hợp lệ.");
-            return;
-        }
-
-        const newOrder = {
-            id: uuidv4(), // ✅ ID duy nhất
-            userId: currentUser.id,
-            items: [{ productId: product.id, quantity: 1 }],
-            status: "pending",
-            createdAt: new Date().toISOString(),
-        };
-
-        postOrder(newOrder)
-            .then(() => {
-                alert("Đơn hàng của bạn đã được tạo và đang chờ xử lý!");
-            })
-            .catch((err) => {
-                console.error("Lỗi khi tạo đơn hàng:", err);
-                alert("Có lỗi xảy ra khi tạo đơn hàng.");
-            });
-    }
 
     if (!product) {
         return (
@@ -112,7 +83,34 @@ export default function ProductDetailPage() {
                                         objectFit: "contain",
                                     }}
                                 />
-                                <Box sx={{ display: "flex", gap: 2, mt: 2, flexWrap: "wrap" }}>
+                            <Box sx={{ display: "flex", flexDirection: "column", gap: 2, mt: 2 }}>
+                                {/* Chọn số lượng */}
+                                <Box sx={{ display: "flex",  alignItems: "center", gap: 1, p: 2 }}>
+                                    <Typography variant="body2" sx={{ minWidth: 70 }}>Số lượng:</Typography>
+                                    <Button
+                                        variant="outlined"
+                                        size="small"
+                                        onClick={() => setQuantity((prev) => Math.max(prev - 1, 0))}
+                                        sx={{ minWidth: 32, padding: "2px 6px" }}
+                                    >
+                                        −
+                                    </Button>
+                                    <Typography variant="body2" sx={{ width: 24, textAlign: "center" }}>
+                                        {quantity}
+                                    </Typography>
+                                    <Button
+                                        variant="outlined"
+                                        size="small"
+                                        onClick={() => setQuantity((prev) => prev + 1)}
+                                        sx={{ minWidth: 32, padding: "2px 6px" }}
+                                    >
+                                        +
+                                    </Button>
+                                </Box>
+
+
+                                {/* Nút hành động */}
+                                <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
                                     {!currentUser && (
                                         <Alert severity="warning" sx={{ mt: 2 }}>
                                             Bạn cần{" "}
@@ -129,10 +127,11 @@ export default function ProductDetailPage() {
                                             để mua hàng.
                                         </Alert>
                                     )}
+
                                     {currentUser?.role === "user" && (
                                         <>
                                             <Button
-                                                onClick={() => newOrder(product)}
+                                                onClick={() => newOrder(product, quantity)}
                                                 variant="contained"
                                                 color="primary"
                                             >
@@ -141,12 +140,13 @@ export default function ProductDetailPage() {
                                             <Button
                                                 variant="outlined"
                                                 color="primary"
-                                                onClick={() => addToCart(product)}
+                                                onClick={() => addToCart(product, quantity)}
                                             >
                                                 Thêm vào giỏ
                                             </Button>
                                         </>
                                     )}
+
                                     {currentUser?.role === "admin" && (
                                         <>
                                             <Button
@@ -165,6 +165,7 @@ export default function ProductDetailPage() {
                                     )}
                                 </Box>
                             </Box>
+                        </Box>
 
                             {/* Thông tin sản phẩm */}
                             <Box sx={{ flex: 1, minWidth: 250 }}>

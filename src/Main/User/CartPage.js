@@ -3,6 +3,7 @@ import {Typography, Card, CardContent, CardMedia, Button, IconButton, Box} from 
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import {useNavigate} from "react-router-dom";
 import Grid from "@mui/material/Grid";
+import {newOrder} from "../helpers/createNameOrders";
 
 export default function CartPage() {
     const [cartItems, setCartItems] = useState([]);
@@ -71,7 +72,7 @@ export default function CartPage() {
                                             Xóa khỏi giỏ
                                         </Button>
 
-                                        <Button
+                                        <Button onClick={() => newOrder(item, item.quantity)}
                                             variant="outlined" sx={{"&:hover": {backgroundColor: "secondary.light", transform: "scale(1.05)",}, transition: "all 0.3s ease",}} color="secondary">
                                             Đặt Hàng
                                         </Button>
@@ -83,7 +84,9 @@ export default function CartPage() {
                 </Grid>
 
                 {/* Bên phải: để trống */}
-                <Grid item xs={12} md={2}></Grid>
+                <Grid item xs={12} md={2}>
+
+                </Grid>
             </Grid>
         </Box>
     );

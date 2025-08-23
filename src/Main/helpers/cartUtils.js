@@ -1,6 +1,4 @@
-// utils/cartUtils.js
-
-export function addToCart(product) {
+export function addToCart(product, quantity = 1) {
     const user = JSON.parse(localStorage.getItem("currentUser"));
     if (!user || !user.id) return;
 
@@ -12,16 +10,13 @@ export function addToCart(product) {
     const existingItem = cart.find(item => item.id === product.id);
 
     if (existingItem) {
-        for (let i = 0; i < cart.length; i++) {
-            const item = cart[i];
-            if (item.id === product.id) {
-                updatedCart.push({ ...item, quantity: item.quantity + 1 });
-            } else {
-                updatedCart.push(item);
-            }
-        }
+        updatedCart = cart.map(item =>
+            item.id === product.id
+                ? { ...item, quantity: item.quantity + quantity }
+                : item
+        );
     } else {
-        updatedCart = cart.concat([{ ...product, quantity: 1 }]);
+        updatedCart = cart.concat([{ ...product, quantity }]);
     }
 
     localStorage.setItem(cartKey, JSON.stringify(updatedCart));
