@@ -66,7 +66,11 @@ export default function AddProduct(){
 
     return (
         <Box sx={{ maxWidth: 600, margin: "auto", mt: 4 }}>
-
+            <IconButton onClick={() => navigate(-1)} sx={{color: "primary.main", "&:hover": {backgroundColor: "primary.light", transform: "scale(1.05)",}, transition: "all 0.3s ease", mb: 2,}}
+            >
+                <ArrowBackIcon />
+                <Typography sx={{ ml: 1 }}>Quay lại</Typography>
+            </IconButton>
             <Typography variant="h5" gutterBottom>
 
                 Thêm sản phẩm mới
@@ -122,13 +126,6 @@ export default function AddProduct(){
             <Box sx={{ textAlign: "right", mt: 3 }}>
                 <Button variant="contained" color="primary" onClick={handleSaveClick}> Lưu </Button>
             </Box>
-            <IconButton
-                onClick={() => navigate(-1)}
-                sx={{ position: "absolute", bottom: 16, left: "20%" }}
-            >
-                <ArrowBackIcon />Quay lại
-            </IconButton>
-
             {/* Hộp thoại xác nhận */}
             <Dialog open={openConfirm} onClose={handleConfirmNo}>
                 <DialogTitle>Xác nhận</DialogTitle>

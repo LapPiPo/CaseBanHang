@@ -29,7 +29,10 @@ export default function CartPage() {
 
         window.dispatchEvent(new Event("cartUpdated")); // cập nhật Header
     }
-
+    function handleOrder(item, quantity) {
+        newOrder(item, quantity);
+        deletedCart(item.id);
+    }
     return (
         <Box sx={{ px: "5%", py: 4 }}>
             <Grid container spacing={2}>
@@ -72,7 +75,7 @@ export default function CartPage() {
                                             Xóa khỏi giỏ
                                         </Button>
 
-                                        <Button onClick={() => newOrder(item, item.quantity)}
+                                        <Button onClick={() => handleOrder(item, item.quantity)}
                                             variant="outlined" sx={{"&:hover": {backgroundColor: "secondary.light", transform: "scale(1.05)",}, transition: "all 0.3s ease",}} color="secondary">
                                             Đặt Hàng
                                         </Button>

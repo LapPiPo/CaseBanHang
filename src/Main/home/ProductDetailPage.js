@@ -47,12 +47,7 @@ export default function ProductDetailPage() {
                 {/* Sidebar trái */}
                 <Grid item xs={12} md={2}>
                     <Box
-                        sx={{
-                            height: "100%",
-                            backgroundColor: "#f5f5f5",
-                            p: 2,
-                            borderRight: "1px solid #ccc",
-                        }}
+                        sx={{height: "100%", backgroundColor: "#f5f5f5", p: 2, borderRight: "1px solid #ccc",}}
                     >
                         {/* Bạn có thể thêm nội dung sidebar trái ở đây */}
                     </Box>
@@ -69,29 +64,20 @@ export default function ProductDetailPage() {
                         </IconButton>
 
                         <Paper elevation={3} sx={{ display: "flex", gap: 4, p: 4, flexWrap: "wrap" }}>
-                            {/* Ảnh sản phẩm */}<Box sx={{flex: 1, display: "flex", flexDirection: "column",
-                                    alignItems: "center",
-                                    minWidth: 250,
-                                }}
+                            {/* Ảnh sản phẩm */}<Box sx={{flex: 1, display: "flex", flexDirection: "column", alignItems: "center", minWidth: 250,}}
                             >
                                 <img
                                     src={product.image}
                                     alt={product.name}
-                                    style={{
-                                        maxWidth: "100%",
-                                        maxHeight: 300,
-                                        objectFit: "contain",
-                                    }}
+                                    style={{maxWidth: "100%", maxHeight: 300, objectFit: "contain",}}
                                 />
                             <Box sx={{ display: "flex", flexDirection: "column", gap: 2, mt: 2 }}>
                                 {/* Chọn số lượng */}
-                                <Box sx={{ display: "flex",  alignItems: "center", gap: 1, p: 2 }}>
+                                {currentUser?.role === "user" && (
+                                <Box sx={{ display: "flex",  alignItems: "center", gap: 1 }}>
                                     <Typography variant="body2" sx={{ minWidth: 70 }}>Số lượng:</Typography>
-                                    <Button
-                                        variant="outlined"
-                                        size="small"
+                                    <Button variant="outlined" size="small" sx={{ minWidth: 32, padding: "2px 6px" }}
                                         onClick={() => setQuantity((prev) => Math.max(prev - 1, 0))}
-                                        sx={{ minWidth: 32, padding: "2px 6px" }}
                                     >
                                         −
                                     </Button>
@@ -107,7 +93,7 @@ export default function ProductDetailPage() {
                                         +
                                     </Button>
                                 </Box>
-
+                                )}
 
                                 {/* Nút hành động */}
                                 <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
@@ -193,35 +179,65 @@ export default function ProductDetailPage() {
                 {currentUser && (
                 <Grid item xs={12} md={2}>
                     <Box sx={{height: "100%", backgroundColor: "#f5f5f5", p: 2, borderLeft: "1px solid #ccc",}}>
-                        <ListItem disablePadding>
-                            <ListItemButton onClick={() => setExpanded(expanded === "user" ? null : "user")}>
-                                <ListItemText primary="Thông tin khách hàng" />
-                                <IconButton edge="end">
-                                    {expanded === "user" ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-                                </IconButton>
-                            </ListItemButton>
-                        </ListItem>
+                        {currentUser.role === "user" && (
+                            <>
+                                <ListItem disablePadding>
+                                    <ListItemButton onClick={() => setExpanded(expanded === "user" ? null : "user")}>
+                                        <ListItemText primary="Thông tin khách hàng" />
+                                        <IconButton edge="end">
+                                            {expanded === "user" ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                                        </IconButton>
+                                    </ListItemButton>
+                                </ListItem>
 
-                        {currentUser && (
-                            <Collapse in={expanded === "user"} timeout="auto" unmountOnExit>
-                                <List component="div" disablePadding dense>
-                                    <ListItem disablePadding>
-                                        <ListItemButton component={Link} to={`/edit-user/${currentUser.id}`}>
-                                            <ListItemText primary="Chỉnh sửa thông tin cá nhân" />
-                                        </ListItemButton>
-                                    </ListItem>
-                                    <ListItem disablePadding>
-                                        <ListItemButton component={Link} to={`/edit-info/${currentUser.id}`}>
-                                            <ListItemText primary="Thông tin địa chỉ" />
-                                        </ListItemButton>
-                                    </ListItem>
-                                    <ListItem disablePadding>
-                                        <ListItemButton component={Link} to={`/orders-user/${currentUser.id}`}>
-                                            <ListItemText primary="Thông tin đơn hàng" />
-                                        </ListItemButton>
-                                    </ListItem>
-                                </List>
-                            </Collapse>
+                                <Collapse in={expanded === "user"} timeout="auto" unmountOnExit>
+                                    <List component="div" disablePadding dense>
+                                        <ListItem disablePadding>
+                                            <ListItemButton component={Link} to={`/edit-user/${currentUser.id}`}>
+                                                <ListItemText primary="Chỉnh sửa thông tin cá nhân" />
+                                            </ListItemButton>
+                                        </ListItem>
+                                        <ListItem disablePadding>
+                                            <ListItemButton component={Link} to={`/edit-info/${currentUser.id}`}>
+                                                <ListItemText primary="Thông tin địa chỉ" />
+                                            </ListItemButton>
+                                        </ListItem>
+                                        <ListItem disablePadding>
+                                            <ListItemButton component={Link}  to={`/orders-user/${currentUser.id}`}>
+
+                                                <ListItemText primary="Thông tin đơn hàng" />
+                                            </ListItemButton>
+                                        </ListItem>
+                                    </List>
+                                </Collapse>
+                            </>
+                        )}
+                        {currentUser.role === "admin" && (
+                            <>
+                                <ListItem disablePadding>
+                                    <ListItemButton onClick={() => setExpanded(expanded === "admin" ? null : "admin")}>
+                                        <ListItemText primary="Admin quản lý thông tin" />
+                                        <IconButton edge="end">
+                                            {expanded === "admin" ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                                        </IconButton>
+                                    </ListItemButton>
+                                </ListItem>
+
+                                <Collapse in={expanded === "admin"} timeout="auto" unmountOnExit>
+                                    <List component="div" disablePadding dense>
+                                        <ListItem disablePadding>
+                                            <ListItemButton component={Link} to={`/edit-user/${currentUser.id}`}>
+                                                <ListItemText primary="Chỉnh sửa thông tin cá nhân" />
+                                            </ListItemButton>
+                                        </ListItem>
+                                        <ListItem disablePadding>
+                                            <ListItemButton component={Link} to={`/orders-admin/${currentUser.id}`}>
+                                                <ListItemText primary="Danh sách đơn hàng" />
+                                            </ListItemButton>
+                                        </ListItem>
+                                    </List>
+                                </Collapse>
+                            </>
                         )}
 
                     </Box>

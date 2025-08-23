@@ -7,7 +7,7 @@ import {getUser, putUser} from "../../API/apiSevice";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
 
-export default function EditInfoUser() {
+export default function InfomationOrdersEdit() {
     const { id } = useParams();
     const [user, setUser] = useState(null);
     const [openConfirm, setOpenConfirm] = useState(false);
